@@ -1,0 +1,1547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f0">
+<meta name="description" content="Dhany Dewanto Putra - Personal Portfolio 2027">
+<title>Dhany Dewanto Putra | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================
+   01. VARIABLES & RESET
+===================================== */
+:root {
+    --bg:#f5f5f0;
+    --surface:#fff;
+    --surface-soft:#eeeeea;
+    --text:#20231f;
+    --muted:#777c73;
+    --accent:#87966d;
+    --accent-dark:#65764d;
+    --border:rgba(32,35,31,.12);
+    --nav:rgba(245,245,240,.94);
+    --shadow:0 4px 18px rgba(0,0,0,.045);
+    --radius:7px;
+    --container:1080px;
+    --transition:.25s ease;
+}
+body.dark {
+    --bg:#171a17;
+    --surface:#222722;
+    --surface-soft:#2b302b;
+    --text:#f0f1eb;
+    --muted:#a5aaa0;
+    --accent:#a8ba8b;
+    --accent-dark:#c0d1a1;
+    --border:rgba(255,255,255,.12);
+    --nav:rgba(23,26,23,.94);
+    --shadow:0 4px 18px rgba(0,0,0,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{
+    font-family:"DM Sans",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:13px;
+    line-height:1.7;
+    transition:background .25s ease,color .25s ease;
+}
+body,button,input{font-family:"DM Sans",sans-serif}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:min(var(--container),88%);margin-inline:auto}
+.mono{
+    font-family:"DM Mono",monospace;
+    font-size:9px;letter-spacing:1.4px;
+    text-transform:uppercase;color:var(--muted)
+}
+.eyebrow{
+    display:block;color:var(--accent-dark);
+    font-family:"DM Mono",monospace;
+    font-size:10px;letter-spacing:1.4px;
+    text-transform:uppercase;margin-bottom:9px
+}
+.section-title{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(27px,3.2vw,37px);
+    line-height:1.2;font-weight:600;margin-bottom:9px
+}
+.section-description{max-width:620px;color:var(--muted);font-size:12px;line-height:1.8}
+.accent{color:var(--accent-dark)}
+.section{padding:52px 0;border-bottom:1px solid var(--border)}
+.section-heading{margin-bottom:26px}
+.section-heading.center{text-align:center}
+.section-heading.center .section-description{margin-inline:auto}
+
+/* =====================================
+   02. MULTI-PAGE NAVIGATION
+===================================== */
+.page{
+    display:none;
+    animation:pageEnter .35s ease both;
+}
+.page.active{display:block}
+@keyframes pageEnter{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.navbar{
+    position:sticky;top:0;z-index:1000;
+    background:var(--nav);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border)
+}
+.nav-inner{
+    width:min(1160px,92%);min-height:65px;margin:auto;
+    display:flex;justify-content:space-between;
+    align-items:center;gap:18px
+}
+.brand{flex-shrink:0}
+.brand strong{display:block;font-size:12px;letter-spacing:.4px;line-height:1.4}
+.brand span{
+    display:block;font-family:"DM Mono",monospace;
+    color:var(--muted);font-size:8px;letter-spacing:1px
+}
+.nav-links{
+    display:flex;align-items:center;justify-content:center;
+    gap:2px;list-style:none
+}
+.nav-links a{
+    display:block;color:var(--muted);padding:8px 7px;
+    font-size:10px;font-weight:600;white-space:nowrap;
+    transition:color var(--transition)
+}
+.nav-links a:hover,.nav-links a.active{color:var(--accent-dark)}
+.nav-links a.active::after{
+    content:"";display:block;height:2px;
+    background:var(--accent);margin-top:5px
+}
+.nav-actions{display:flex;gap:7px;flex-shrink:0}
+.icon-button{
+    width:32px;height:32px;border:1px solid var(--border);
+    background:transparent;color:var(--text);
+    border-radius:50%;display:grid;place-items:center;font-size:14px
+}
+.menu-button{display:none}
+
+/* =====================================
+   03. BUTTONS
+===================================== */
+.btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:9px 14px;border:1px solid var(--text);
+    border-radius:3px;background:var(--text);color:var(--bg);
+    font-size:11px;font-weight:600;transition:var(--transition)
+}
+.btn:hover{
+    background:var(--accent);border-color:var(--accent);
+    color:white;transform:translateY(-2px)
+}
+.btn-outline{color:var(--text);background:transparent;border-color:var(--border)}
+.btn-outline:hover{color:var(--text);background:var(--surface-soft);border-color:var(--accent)}
+
+/* =====================================
+   04. INTRO
+===================================== */
+.intro{
+    position:fixed;inset:0;z-index:3000;background:#191d19;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;transition:opacity .55s ease,visibility .55s ease
+}
+.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-content{text-align:center}
+.intro-label{
+    color:#a8ba8b;font-family:"DM Mono",monospace;
+    font-size:9px;letter-spacing:3px;margin-bottom:17px
+}
+.intro-name{
+    color:#f5f5ef;font-family:"Playfair Display",serif;
+    font-size:clamp(27px,5vw,58px);line-height:1.2
+}
+.intro-name span{
+    display:inline-block;opacity:0;transform:translateY(10px);
+    animation:letter .4s ease forwards
+}
+.intro-line{
+    width:0;height:1px;background:#a8ba8b;
+    margin:17px auto;animation:line .6s ease .7s forwards
+}
+.intro-caption{
+    color:#c2c7bb;font-family:"DM Mono",monospace;
+    font-size:9px;letter-spacing:1.5px;
+    opacity:0;animation:fade .5s ease 1s forwards
+}
+.skip-intro{
+    position:absolute;bottom:25px;right:25px;color:#c2c7bb;
+    background:transparent;border:1px solid rgba(255,255,255,.2);
+    padding:8px 12px;font-size:10px
+}
+@keyframes letter{to{opacity:1;transform:translateY(0)}}
+@keyframes line{to{width:95px}}
+@keyframes fade{to{opacity:1}}
+
+/* =====================================
+   05. HOME
+===================================== */
+.home{padding:55px 0 35px}
+.home-grid{
+    display:grid;grid-template-columns:1.35fr .65fr;
+    align-items:center;gap:55px
+}
+.home-title{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(37px,5vw,59px);
+    line-height:1.12;font-weight:600;letter-spacing:-.5px;
+    margin:8px 0 17px
+}
+.home-text{
+    color:var(--muted);max-width:600px;font-size:12px;
+    line-height:1.9;margin-bottom:11px
+}
+.home-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.profile-wrap{width:100%;max-width:290px;justify-self:end}
+.profile-photo{
+    width:100%;height:335px;object-fit:cover;object-position:center;
+    border-radius:4px;background:var(--surface-soft);cursor:zoom-in
+}
+.profile-caption{
+    display:flex;justify-content:space-between;margin-top:8px;
+    color:var(--muted);font-family:"DM Mono",monospace;
+    font-size:8px;letter-spacing:.8px
+}
+.home-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    margin-top:38px;border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border)
+}
+.home-stat{padding:15px 13px;border-right:1px solid var(--border)}
+.home-stat:last-child{border-right:0}
+.home-stat strong{
+    display:block;font-family:"Playfair Display",serif;
+    font-size:25px;line-height:1.3
+}
+.home-stat span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+
+/* =====================================
+   06. ABOUT
+===================================== */
+.about-grid{
+    display:grid;grid-template-columns:.75fr 1.25fr;
+    gap:30px;align-items:center
+}
+.about-photo{
+    width:100%;max-width:250px;height:285px;object-fit:cover;
+    border-radius:4px;background:var(--surface-soft);cursor:zoom-in
+}
+.about-copy p{color:var(--muted);font-size:12px;line-height:1.9;margin-bottom:12px}
+.interests{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:17px}
+.interest{
+    padding:10px 12px;background:var(--surface);
+    border:1px solid var(--border);font-size:11px;border-radius:3px
+}
+.interest::before{content:"—";color:var(--accent-dark);margin-right:7px}
+
+/* =====================================
+   07. JOURNEY
+===================================== */
+.timeline{max-width:800px;margin:0 auto;padding-left:23px;position:relative}
+.timeline::before{
+    content:"";position:absolute;top:5px;bottom:8px;left:5px;
+    width:1px;background:var(--border)
+}
+.timeline-item{position:relative;padding:0 0 23px 20px}
+.timeline-item::before{
+    content:"";position:absolute;left:-22px;top:6px;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);outline:3px solid var(--bg);
+    border:1px solid var(--accent)
+}
+.timeline-date{
+    font-family:"DM Mono",monospace;color:var(--accent-dark);
+    font-size:9px;letter-spacing:1px;margin-bottom:4px
+}
+.timeline-item h3{font-size:14px;margin-bottom:4px}
+.timeline-item p{color:var(--muted);font-size:11px;line-height:1.8;max-width:700px}
+
+/* =====================================
+   08. EDUCATION
+===================================== */
+.education-list{display:grid;gap:0;max-width:850px}
+.education-item{
+    display:grid;grid-template-columns:65px 1fr auto;
+    align-items:center;gap:17px;padding:17px 4px;
+    border-bottom:1px solid var(--border)
+}
+.education-item:first-child{border-top:1px solid var(--border)}
+.education-logo{
+    width:58px;height:58px;object-fit:contain;padding:5px;
+    background:var(--surface);border:1px solid var(--border);border-radius:4px
+}
+.education-info h3{font-size:14px;font-weight:700;margin-bottom:3px}
+.education-info p{color:var(--muted);font-size:11px;line-height:1.6}
+.education-year{
+    color:var(--accent-dark);font-family:"DM Mono",monospace;
+    font-size:9px;white-space:nowrap
+}
+
+/* =====================================
+   09. EXPERIENCE
+===================================== */
+.experience-list{display:grid;gap:13px}
+.experience-item{
+    display:grid;grid-template-columns:55px 1fr;gap:15px;
+    padding:17px;background:var(--surface);
+    border:1px solid var(--border);border-radius:5px;
+    transition:var(--transition)
+}
+.experience-item:hover{border-color:var(--accent);transform:translateY(-2px)}
+.experience-logo{
+    width:50px;height:50px;object-fit:contain;
+    background:var(--surface-soft);border-radius:4px;padding:5px
+}
+.experience-info h3{font-size:14px;margin-bottom:2px}
+.experience-role{color:var(--accent-dark);font-size:10px;font-weight:600;margin-bottom:7px}
+.experience-info p,.experience-info li{color:var(--muted);font-size:11px;line-height:1.8}
+.experience-info ul{padding-left:16px;margin-top:5px}
+
+/* =====================================
+   10. PROJECTS
+===================================== */
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.project-card{
+    min-width:0;background:var(--surface);border:1px solid var(--border);
+    border-radius:5px;overflow:hidden;transition:var(--transition)
+}
+.project-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.project-image{
+    width:100%;height:155px;object-fit:cover;
+    background:var(--surface-soft);cursor:zoom-in
+}
+.project-content{padding:15px}
+.project-number{font-family:"DM Mono",monospace;color:var(--accent-dark);font-size:9px;margin-bottom:6px}
+.project-content h3{font-size:13px;line-height:1.5;margin-bottom:7px}
+.project-content p{color:var(--muted);font-size:11px;line-height:1.8;margin-bottom:11px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{
+    font-family:"DM Mono",monospace;font-size:8px;padding:4px 6px;
+    border:1px solid var(--border);border-radius:2px;color:var(--muted)
+}
+
+/* =====================================
+   11. SKILLS
+===================================== */
+.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:17px}
+.skill-card h3{font-size:13px;color:var(--accent-dark);margin-bottom:12px}
+.skill-items{display:flex;flex-wrap:wrap;gap:6px}
+.skill-item{background:var(--surface-soft);padding:6px 8px;border-radius:3px;font-size:10px;line-height:1.5}
+.language-list{display:grid;gap:8px}
+.language-item{display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:7px;font-size:11px}
+.language-item:last-child{border-bottom:0}
+
+/* =====================================
+   12. CERTIFICATES
+===================================== */
+.certificate-tools{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;flex-wrap:wrap;margin-bottom:17px
+}
+.filter-list{display:flex;gap:5px;flex-wrap:wrap}
+.filter-button{
+    border:1px solid var(--border);background:var(--surface);
+    color:var(--muted);border-radius:3px;padding:6px 9px;font-size:9px
+}
+.filter-button.active,.filter-button:hover{
+    color:white;background:var(--accent-dark);border-color:var(--accent-dark)
+}
+.search-input{
+    width:190px;max-width:100%;border:1px solid var(--border);
+    background:var(--surface);color:var(--text);
+    border-radius:3px;padding:8px 10px;font-size:10px;outline:none
+}
+.search-input:focus{border-color:var(--accent)}
+.certificate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.certificate-card{
+    min-width:0;overflow:hidden;background:var(--surface);
+    border:1px solid var(--border);border-radius:4px;
+    transition:var(--transition)
+}
+.certificate-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.certificate-image{
+    width:100%;height:120px;object-fit:contain;padding:7px;
+    background:var(--surface-soft);cursor:zoom-in
+}
+.certificate-info{padding:10px}
+.certificate-index{font-family:"DM Mono",monospace;font-size:8px;color:var(--accent-dark);margin-bottom:4px}
+.certificate-info h3{font-size:10px;line-height:1.5}
+.certificate-info p{color:var(--muted);font-size:9px;margin-top:4px}
+.no-results{display:none;color:var(--muted);padding:20px 0;font-size:11px}
+
+/* =====================================
+   13. ACTIVITIES
+===================================== */
+.activity-labels{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.activity-label{
+    padding:6px 9px;border:1px solid var(--border);
+    background:var(--surface);border-radius:3px;font-size:9px;color:var(--muted)
+}
+.activity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.activity-item{min-width:0}
+.activity-image{
+    width:100%;aspect-ratio:4/3;object-fit:cover;
+    background:var(--surface-soft);border-radius:3px;
+    cursor:zoom-in;transition:transform var(--transition),opacity var(--transition)
+}
+.activity-image:hover{transform:scale(1.025);opacity:.9}
+.activity-caption{font-size:9px;color:var(--muted);margin-top:5px}
+
+/* =====================================
+   14. OVERVIEW
+===================================== */
+.glance-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.glance-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:4px;padding:20px 10px;text-align:center
+}
+.glance-card strong{
+    display:block;font-family:"Playfair Display",serif;
+    font-size:28px;color:var(--accent-dark);line-height:1.3
+}
+.glance-card span{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+
+/* =====================================
+   15. CONTACT
+===================================== */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px}
+.contact-intro{color:var(--muted);font-size:12px;line-height:1.9;max-width:420px}
+.contact-list{display:grid;gap:8px}
+.contact-item{
+    display:flex;align-items:center;gap:12px;padding:11px 13px;
+    border:1px solid var(--border);border-radius:4px;
+    background:var(--surface);transition:var(--transition)
+}
+.contact-item:hover{border-color:var(--accent);transform:translateX(3px)}
+.contact-icon{
+    width:32px;height:32px;display:grid;place-items:center;
+    flex-shrink:0;border-radius:3px;background:var(--surface-soft);
+    color:var(--accent-dark);font-size:13px;font-weight:700
+}
+.contact-detail strong{display:block;font-size:11px}
+.contact-detail span{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere}
+
+/* =====================================
+   16. FOOTER
+===================================== */
+.footer{padding:20px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.footer-name{font-size:11px;font-weight:800}
+.footer-sub{font-size:9px;color:var(--muted)}
+.footer-copy{color:var(--muted);font-family:"DM Mono",monospace;font-size:8px;text-align:right}
+
+/* =====================================
+   17. LIGHTBOX
+===================================== */
+.lightbox{
+    display:none;position:fixed;inset:0;z-index:4000;
+    background:rgba(0,0,0,.9);align-items:center;
+    justify-content:center;padding:25px
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(900px,92vw);max-height:85vh;object-fit:contain}
+.lightbox-close{
+    position:absolute;top:15px;right:22px;color:white;
+    border:0;background:transparent;font-size:29px
+}
+
+/* =====================================
+   18. TABLET
+===================================== */
+@media(max-width:1024px){
+    :root{--container:900px}
+    .nav-inner{width:94%}
+    .nav-links a{padding-inline:5px;font-size:9px}
+    .brand strong{font-size:11px}
+    .home-grid{gap:35px}
+    .profile-wrap{max-width:260px}
+    .profile-photo{height:310px}
+    .certificate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .glance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:780px){
+    html{scroll-padding-top:68px}
+    .nav-inner{min-height:60px}
+    .menu-button{display:grid}
+    .nav-links{
+        display:none;position:absolute;top:60px;left:0;right:0;
+        padding:10px 5%;background:var(--surface);
+        border-bottom:1px solid var(--border);
+        max-height:75vh;overflow-y:auto;
+        grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px
+    }
+    .nav-links.open{display:grid}
+    .nav-links a{padding:10px 4px;font-size:11px;border-bottom:1px solid var(--border)}
+    .nav-links a.active::after{display:none}
+    .home-grid{grid-template-columns:1.2fr .8fr;gap:25px}
+    .home-title{font-size:clamp(34px,5.5vw,46px)}
+    .profile-wrap{max-width:230px}
+    .profile-photo{height:285px}
+    .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .certificate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .activity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .glance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+    .container{width:91%}
+    .section{padding:37px 0}
+    .section-heading{margin-bottom:20px}
+    .section-title{font-size:28px}
+    .section-description{font-size:11px}
+    .home{padding:35px 0 27px}
+    .home-grid{grid-template-columns:1fr;gap:23px}
+    .home-title{font-size:clamp(35px,9vw,44px);margin:7px 0 13px}
+    .home-text{font-size:11px;line-height:1.85}
+    .profile-wrap{max-width:100%;justify-self:stretch}
+    .profile-photo{width:100%;height:260px;object-position:center 35%}
+    .home-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px}
+    .home-stat{padding:12px 10px}
+    .home-stat:nth-child(2){border-right:0}
+    .home-stat:nth-child(1),.home-stat:nth-child(2){border-bottom:1px solid var(--border)}
+    .home-stat strong{font-size:22px}
+    .home-stat span{font-size:9px}
+    .about-grid{grid-template-columns:1fr;gap:17px}
+    .about-photo{width:100%;max-width:100%;height:220px;object-position:center 35%}
+    .about-copy p{font-size:11px}
+    .interests{grid-template-columns:1fr 1fr;gap:7px}
+    .interest{padding:8px;font-size:10px}
+    .education-item{grid-template-columns:48px 1fr;gap:11px;padding:13px 0}
+    .education-logo{width:45px;height:45px}
+    .education-info h3{font-size:12px}
+    .education-info p{font-size:10px}
+    .education-year{grid-column:2;font-size:8px;margin-top:-8px}
+    .experience-item{grid-template-columns:40px 1fr;gap:10px;padding:12px}
+    .experience-logo{width:38px;height:38px}
+    .experience-info h3{font-size:12px}
+    .experience-info p,.experience-info li{font-size:10px}
+    .project-grid{grid-template-columns:1fr 1fr;gap:9px}
+    .project-image{height:115px}
+    .project-content{padding:10px}
+    .project-content h3{font-size:11px}
+    .project-content p{font-size:10px}
+    .tag{font-size:7px}
+    .skill-grid{grid-template-columns:1fr;gap:9px}
+    .skill-card{padding:13px}
+    .skill-card h3{font-size:12px}
+    .skill-item{font-size:9px;padding:5px 7px}
+    .certificate-tools{align-items:flex-start}
+    .certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .certificate-image{height:105px}
+    .certificate-info{padding:8px}
+    .certificate-info h3{font-size:9px}
+    .certificate-info p{font-size:8px}
+    .search-input{width:100%}
+    .activity-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .activity-label{font-size:8px;padding:5px 7px}
+    .glance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .glance-card{padding:15px 8px}
+    .glance-card strong{font-size:24px}
+    .glance-card span{font-size:8px}
+    .contact-grid{grid-template-columns:1fr;gap:20px}
+    .contact-intro{font-size:11px}
+    .footer-inner{align-items:flex-start;flex-direction:column}
+    .footer-copy{text-align:left}
+}
+@media(max-width:360px){
+    .container{width:93%}
+    .brand strong{font-size:10px}
+    .home-title{font-size:33px}
+    .project-grid{grid-template-columns:1fr}
+    .project-image{height:150px}
+    .activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .certificate-grid{gap:7px}
+    .certificate-image{height:90px}
+    .interests{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+    <div class="intro-content">
+        <div class="intro-label">PERSONAL PORTFOLIO / 2027</div>
+        <div class="intro-name" id="introName"></div>
+        <div class="intro-line"></div>
+        <div class="intro-caption">ACCOUNTING · AUDITING · BUSINESS · INVESTMENT</div>
+    </div>
+    <button class="skip-intro" id="skipIntro">SKIP INTRO ↗</button>
+</div>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="#home" class="brand" data-page="home">
+            <strong>DHANY DEWANTO PUTRA</strong>
+            <span>PERSONAL PORTFOLIO / 2027</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active" data-page="home">Home</a></li>
+                <li><a href="#about" data-page="about">About</a></li>
+                <li><a href="#journey" data-page="journey">Journey</a></li>
+                <li><a href="#education" data-page="education">Education</a></li>
+                <li><a href="#experience" data-page="experience">Experience</a></li>
+                <li><a href="#projects" data-page="projects">Projects</a></li>
+                <li><a href="#skills" data-page="skills">Skills</a></li>
+                <li><a href="#certifications" data-page="certifications">Certificates</a></li>
+                <li><a href="#activities" data-page="activities">Activities</a></li>
+                <li><a href="#glance" data-page="glance">Overview</a></li>
+                <li><a href="#contact" data-page="contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="icon-button" id="themeToggle" aria-label="Change theme">◐</button>
+            <button class="icon-button menu-button" id="menuToggle" aria-label="Open menu">☰</button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<section class="page active" id="home">
+    <div class="home">
+        <div class="container">
+            <div class="home-grid">
+                <div class="home-content">
+                    <span class="eyebrow">PERSONAL PORTFOLIO / INDONESIA</span>
+                    <h1 class="home-title">
+                        DHANY<br>DEWANTO<br><span class="accent">PUTRA.</span>
+                    </h1>
+                    <p class="home-text">
+                        I am an Accounting student at President University with a strong interest in audit, financial analysis, business development, and capital markets. I value structured thinking, continuous learning, and turning knowledge into practical work.
+                    </p>
+                    <div class="home-buttons">
+                        <a href="#projects" class="btn" data-page="projects">Explore My Work ↗</a>
+                        <a href="Cv Dhany Dewanto Putra .pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download CV ↓</a>
+                    </div>
+                </div>
+
+                <div class="profile-wrap">
+                    <img src="dhany.2.jpeg"
+                         alt="Dhany Dewanto Putra"
+                         class="profile-photo zoomable"
+                         onerror="this.onerror=null;this.src='https://placehold.co/500x650/e9e9e2/667454?text=Profile+Photo'">
+                    <div class="profile-caption">
+                        <span>PERSONAL PROFILE</span>
+                        <span>01 / 01</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-stats">
+                <div class="home-stat"><strong>03</strong><span>Selected Projects</span></div>
+                <div class="home-stat"><strong>16</strong><span>Certifications</span></div>
+                <div class="home-stat"><strong>2021</strong><span>Business Journey</span></div>
+                <div class="home-stat"><strong>2027</strong><span>Professional Growth</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT PAGE -->
+<section class="page section" id="about">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">01 / ABOUT ME</span>
+            <h2 class="section-title">A mindset built<br>on <span class="accent">curiosity.</span></h2>
+        </div>
+
+        <div class="about-grid">
+            <img src="PROFILE.3.jpeg"
+                 alt="Dhany portrait"
+                 class="about-photo zoomable"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://placehold.co/450x500/e9e9e2/667454?text=Profile'">
+
+            <div class="about-copy">
+                <p>I am an Accounting student at President University Cikarang, interested in understanding how organizations operate, how financial information supports decisions, and how businesses create sustainable value.</p>
+                <p>My experience combines academic learning with practical exposure to business operations and accounting processes. As the founder of Dewan Farm, I have learned to approach challenges through planning, customer understanding, and operational discipline.</p>
+                <p>I am continuously developing my knowledge in audit, financial reporting, investment analysis, and capital markets, while strengthening the professional habits required to contribute responsibly in a team.</p>
+
+                <div class="interests">
+                    <div class="interest">Accounting – Academic foundation</div>
+                    <div class="interest">Audit & Assurance – Professional interest</div>
+                    <div class="interest">Business Development – Practical experience</div>
+                    <div class="interest">Capital Markets – Continuous learning</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JOURNEY PAGE -->
+<section class="page section" id="journey">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">02 / MY JOURNEY</span>
+            <h2 class="section-title">The path <span class="accent">so far.</span></h2>
+            <p class="section-description">A timeline of education, early business experience, and professional development.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2021 — PRESENT</div>
+                <h3>Building Dewan Farm</h3>
+                <p>Started a livestock business focused on Qurban and Aqiqah services, learning about operations, customer relationships, marketing, and business development.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2022 — 2025</div>
+                <h3>Senior High School</h3>
+                <p>Studied at SMAN 1 Rawamerta and explored extracurricular activities, including coding, investment, futsal, and scouting.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2024</div>
+                <h3>Accounting Learning Placement</h3>
+                <p>Completed a supervised learning placement at PT Samwhan Indonesia, gaining exposure to accounting-cycle documentation and financial records.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2025 — PRESENT</div>
+                <h3>President University</h3>
+                <p>Continued academic development in Accounting, with growing interests in audit, financial analysis, and capital markets.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2026 — 2027</div>
+                <h3>Professional Development</h3>
+                <p>Expanded learning through audit simulations, capital market education, accounting software training, and business and investment events. Continuing to develop professional competencies in 2027.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION PAGE -->
+<section class="page section" id="education">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">03 / EDUCATION</span>
+            <h2 class="section-title">Learning is <span class="accent">the foundation.</span></h2>
+            <p class="section-description">My academic background and educational development.</p>
+        </div>
+
+        <div class="education-list">
+            <article class="education-item">
+                <img src="logo pu.jpeg"
+                     alt="President University logo"
+                     class="education-logo zoomable"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/e9e9e2/667454?text=PU'">
+                <div class="education-info">
+                    <h3>President University</h3>
+                    <p>Bachelor's Degree · Accounting</p>
+                    <p>Cikarang, West Java, Indonesia</p>
+                </div>
+                <div class="education-year">2025 — PRESENT</div>
+            </article>
+
+            <article class="education-item">
+                <img src="sman1.jpeg"
+                     alt="SMAN 1 Rawamerta logo"
+                     class="education-logo zoomable"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/e9e9e2/667454?text=SMAN'">
+                <div class="education-info">
+                    <h3>SMAN 1 Rawamerta</h3>
+                    <p>Senior High School</p>
+                    <p>Rawamerta, Karawang, West Java, Indonesia</p>
+                </div>
+                <div class="education-year">2022 — 2025</div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE PAGE -->
+<section class="page section" id="experience">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">04 / EXPERIENCE</span>
+            <h2 class="section-title">Where learning<br>meets <span class="accent">practice.</span></h2>
+            <p class="section-description">Entrepreneurial experience, accounting learning, and professional community involvement.</p>
+        </div>
+
+        <div class="experience-list">
+            <article class="experience-item">
+                <img src="logo ori.jpeg" alt="Dewan Farm logo"
+                     class="experience-logo" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/e9e9e2/667454?text=DF'">
+                <div class="experience-info">
+                    <h3>Founder</h3>
+                    <div class="experience-role">Dewan Farm · Self-employed</div>
+                    <p>Founded a livestock business focused on Qurban and Aqiqah services. Involved in business development, daily operations, marketing strategy, customer relations, and service coordination.</p>
+                    <div class="mono" style="margin-top:8px;">DEC 2021 — PRESENT · KARAWANG, INDONESIA</div>
+                </div>
+            </article>
+
+            <article class="experience-item">
+                <img src="komunita.jpeg" alt="Komunita logo"
+                     class="experience-logo" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/e9e9e2/667454?text=K'">
+                <div class="experience-info">
+                    <h3>Member of Komunita</h3>
+                    <div class="experience-role">Komunita Kemenkeu · Community Participation</div>
+                    <p>Participated in a community environment designed to support networking, collaboration, and personal development. Engaged with learning opportunities related to economics and broader financial-sector perspectives.</p>
+                    <div class="mono" style="margin-top:8px;">SEP 2026 — OCT 2026 · JAKARTA RAYA, INDONESIA</div>
+                </div>
+            </article>
+
+            <article class="experience-item">
+                <img src="samwhan.jpeg" alt="Samwhan logo"
+                     class="experience-logo" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/e9e9e2/667454?text=S'">
+                <div class="experience-info">
+                    <h3>Accounting Trainee</h3>
+                    <div class="experience-role">SAMWHAN CORPORATION / PT Samwhan Indonesia</div>
+                    <p>Completed a supervised accounting learning placement with exposure to journal entries, general ledger processes, trial balance preparation, closing entries, invoice and receipt documentation, voucher records, and reconciliation practices.</p>
+                    <div class="mono" style="margin-top:8px;">JAN 2024 — APR 2024 · JAKARTA, INDONESIA</div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS PAGE -->
+<section class="page section" id="projects">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">05 / SELECTED WORK</span>
+            <h2 class="section-title">Projects with <span class="accent">purpose.</span></h2>
+            <p class="section-description">A selection of academic and entrepreneurial work that reflects my interests in business, accounting, and practical problem-solving.</p>
+        </div>
+
+        <div class="project-grid">
+            <article class="project-card">
+                <img src="projek2.jpeg" alt="Vigie-Go healthy cereal project"
+                     class="project-image zoomable" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/e9e9e2/667454?text=Vigie-Go'">
+                <div class="project-content">
+                    <div class="project-number">PROJECT 01 / 03 · 2025–2026</div>
+                    <h3>Vigie-Go: Healthy Cereal Business Project</h3>
+                    <p>An academic business project focused on developing a healthy cereal concept. The project involved understanding customer preferences through more than 50 respondents, considering product direction and production planning, and coordinating ideas as part of a collaborative team.</p>
+                    <div class="tags">
+                        <span class="tag">Market Research</span><span class="tag">Business Planning</span><span class="tag">Teamwork</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="dwfarm.jpeg" alt="Dewan Farm business project"
+                     class="project-image zoomable" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/e9e9e2/667454?text=Dewan+Farm'">
+                <div class="project-content">
+                    <div class="project-number">PROJECT 02 / 03 · 2021–PRESENT</div>
+                    <h3>Dewan Farm — Business Development</h3>
+                    <p>An entrepreneurial project focused on building a livestock business serving Qurban and Aqiqah needs. The work involves understanding customer requirements, coordinating livestock operations, developing marketing approaches, and maintaining customer relationships.</p>
+                    <div class="tags">
+                        <span class="tag">Entrepreneurship</span><span class="tag">Operations</span><span class="tag">Marketing</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="cycle.jpeg" alt="Accounting documentation project"
+                     class="project-image zoomable" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/e9e9e2/667454?text=Accounting'">
+                <div class="project-content">
+                    <div class="project-number">PROJECT 03 / 03 · 2024</div>
+                    <h3>Accounting Cycle & Documentation Practice</h3>
+                    <p>A supervised learning placement focused on understanding accounting records and documentation. Exposure included journal entries, general ledger, trial balance, closing entries, supporting documents, and reconciliation processes.</p>
+                    <div class="tags">
+                        <span class="tag">Accounting Cycle</span><span class="tag">Documentation</span><span class="tag">Reconciliation</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS PAGE -->
+<section class="page section" id="skills">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">06 / EXPERTISE</span>
+            <h2 class="section-title">Knowledge in <span class="accent">progress.</span></h2>
+            <p class="section-description">A developing skill set across audit, investment analysis, accounting tools, and professional capabilities.</p>
+        </div>
+
+        <div class="skill-grid">
+            <article class="skill-card">
+                <h3>Accounting & Audit</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Financial Accounting</span>
+                    <span class="skill-item">Financial Statement Analysis</span>
+                    <span class="skill-item">Audit Planning & Risk Assessment</span>
+                    <span class="skill-item">Internal Control Evaluation</span>
+                    <span class="skill-item">Audit Evidence & Documentation</span>
+                    
+               
+                    <span class="skill-item">Analytical Procedures</span>
+                    <span class="skill-item">Account Reconciliation</span>
+    
+                </div>
+            </article>
+
+            <article class="skill-card">
+                <h3>Capital Market & Investment</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Financial Statement Analysis</span>
+                    <span class="skill-item">Equity Valuation</span>
+                    <span class="skill-item">Fundamental Analysis</span>
+                    <span class="skill-item">Industry & Company Research</span>
+                    <span class="skill-item">Investment Risk Assessment</span>
+                    <span class="skill-item">Portfolio Analysis & Diversification</span>
+                    <span class="skill-item">Capital Market Instruments</span>
+                    <span class="skill-item">Stock Market Fundamentals</span>
+                    <span class="skill-item">Macroeconomic Analysis</span>
+            
+                </div>
+            </article>
+
+            <article class="skill-card">
+                <h3>Tools & Technical Skills</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Microsoft Excel</span>
+                    <span class="skill-item">Accurate Desktop</span>
+                    <span class="skill-item">Accurate Online</span>
+                    <span class="skill-item">Power BI Fundamentals</span>
+                    <span class="skill-item">SQL / SQLite Fundamentals</span>
+                    <span class="skill-item">Financial Documentation</span>
+                </div>
+            </article>
+
+            <article class="skill-card">
+                <h3>Professional Capabilities</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Analytical Thinking</span>
+                    <span class="skill-item">Attention to Detail</span>
+                    <span class="skill-item">Communication</span>
+                    <span class="skill-item">Teamwork</span>
+                    <span class="skill-item">Problem-Solving</span>
+                    <span class="skill-item">Time Management</span>
+                    <span class="skill-item">Adaptability</span>
+                    <span class="skill-item">Integrity</span>
+                </div>
+            </article>
+
+            <article class="skill-card">
+                <h3>Languages</h3>
+                <div class="language-list">
+                    <div class="language-item"><strong>Bahasa Indonesia</strong><span class="accent">Native</span></div>
+                    <div class="language-item"><strong>English</strong><span class="accent">Intermediate</span></div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATES PAGE: ALL IMAGES ARE DIRECT HTML IMG SRC -->
+<section class="page section" id="certifications">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">07 / CERTIFICATIONS</span>
+            <h2 class="section-title">Learning backed<br>by <span class="accent">action.</span></h2>
+            <p class="section-description">Professional courses, simulations, and learning programs that support my development in accounting, audit, finance, and business.</p>
+        </div>
+
+        <div class="certificate-tools">
+            <div class="filter-list">
+                <button class="filter-button active" data-filter="all">All</button>
+                <button class="filter-button" data-filter="audit">Audit</button>
+                <button class="filter-button" data-filter="accounting">Accounting</button>
+                <button class="filter-button" data-filter="finance">Finance & Investment</button>
+                <button class="filter-button" data-filter="other">Other</button>
+            </div>
+            <input type="search" id="certificateSearch" class="search-input"
+                   placeholder="SEARCH CERTIFICATES..." aria-label="Search certificates">
+        </div>
+
+        <div class="certificate-grid" id="certificateGrid">
+
+            <article class="certificate-card" data-category="audit">
+                <img src="kpmg.jpeg" alt="KPMG Career Catalyst Program certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 01</div>
+                    <h3>Career Catalyst Program: Audit High School Edition Job Simulation</h3>
+                    <p>KPMG · Forage</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="audit">
+                <img src="ey.jpeg" alt="EY Audit Job Simulation certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 02</div>
+                    <h3>EY Audit Job Simulation</h3>
+                    <p>EY · Forage</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="other">
+                <img src="net.jpeg" alt="Net Zero 101 certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 03</div>
+                    <h3>Net Zero 101: What, Why and How</h3>
+                    <p>United Nations University</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="accounting">
+                <img src="deloite.jpeg" alt="Deloitte Conceptual Framework certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 04</div>
+                    <h3>Conceptual Framework for Financial Reporting</h3>
+                    <p>Deloitte · IFRS E-Learning</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="finance">
+                <img src="capital.jpeg" alt="SURGE Investor Summit certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 05</div>
+                    <h3>Capital Forum 2026 — SURGE Investor Summit</h3>
+                    <p>President University Investment Club</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="other">
+                <img src="puma.jpeg" alt="Event Berisik 2025 certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 06</div>
+                    <h3>Event Berisik 2025</h3>
+                    <p>PUMA Accounting · President University</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="finance">
+                <img src="idx.jpeg" alt="Sekolah Pasar Modal certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 07</div>
+                    <h3>Sekolah Pasar Modal</h3>
+                    <p>Indonesia Stock Exchange</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="finance">
+                <img src="tuntun.jpeg" alt="Webinar Sekolah Pasar Modal certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 08</div>
+                    <h3>Webinar of SPM — Sekolah Pasar Modal</h3>
+                    <p>Tuntun Sekuritas Indonesia</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="accounting">
+                <img src="pajak.jpeg" alt="Accurate accounting software training certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 09</div>
+                    <h3>Pelatihan Software Akuntansi Accurate</h3>
+                    <p>Sekolah Pajak</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="accounting">
+                <img src="pajak 2.jpeg" alt="Accurate Online webinar certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 10</div>
+                    <h3>Webinar Accurate Online: Cloud Accounting System</h3>
+                    <p>SmartAccounting Academy</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="finance">
+                <img src="apri.jpeg" alt="Financial Literacy and PINTAR Reksa Dana certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 11</div>
+                    <h3>Financial Literacy & PINTAR Reksa Dana</h3>
+                    <p>APRDI & President University</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="finance">
+                <img src="idx.jpeg" alt="Capital Market and Investment Strategy certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 12</div>
+                    <h3>Capital Market & Investment Strategy Level 1 & 2</h3>
+                    <p>Indonesia Stock Exchange</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="other">
+                <img src="coding.jpeg" alt="Dicoding mobile application development certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 13</div>
+                    <h3>Belajar Dasar Pengembangan Aplikasi Mobile</h3>
+                    <p>Dicoding Indonesia</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="other">
+                <img src="global.jpeg" alt="Global Entrepreneurship and Innovation Bootcamp certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 14</div>
+                    <h3>Global Entrepreneurship & Innovation Virtual Bootcamp</h3>
+                    <p>Thunderbird School of Global Management</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="other">
+                <img src="fpci.jpeg" alt="FFCP certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 15</div>
+                    <h3>Foreign Policy Community of Indonesia</h3>
+                    <p>Conference on Indonesian Foreign Policy (CIFP) 2026</p>
+                </div>
+            </article>
+
+            <article class="certificate-card" data-category="other">
+                <img src="satsel.jpeg" alt="SATSEL certificate" class="certificate-image zoomable" loading="lazy">
+                <div class="certificate-info">
+                    <div class="certificate-index">CERTIFICATE 16</div>
+                    <h3>SetSail BizAccel</h3>
+                    <p>Finance in Practice Workshop – SetSail BizAccel</p>
+                </div>
+            </article>
+
+        </div>
+        <div class="no-results" id="noResults">No matching certificates found.</div>
+    </div>
+</section>
+
+
+
+
+
+
+<!-- =========================
+     ACTIVITIES PAGE
+========================= -->
+<section class="page section" id="activities">
+    <div class="container">
+
+        <!-- SECTION HEADING -->
+        <div class="section-heading">
+            <span class="eyebrow">08 / ACTIVITIES</span>
+
+            <h2 class="section-title">
+                Moments beyond<br>
+                the <span class="accent">classroom.</span>
+            </h2>
+
+            <p class="section-description">
+                A collection of academic, professional, and community activities.
+            </p>
+        </div>
+
+        <!-- ACTIVITY CATEGORIES -->
+        <div class="activity-labels">
+            <span class="activity-label">President University Activities</span>
+            <span class="activity-label">Capital Market &amp; Investment Events</span>
+            <span class="activity-label">Professional Development</span>
+            <span class="activity-label">Accounting &amp; Finance</span>
+            <span class="activity-label">FFCI Event</span>
+        </div>
+
+        <!-- ACTIVITY GALLERY -->
+        <div class="activity-grid">
+
+            <div class="activity-item">
+                <img src="c.jpeg" alt="Coding Activity" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Coding &amp; Technology Activities</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="b.jpeg" alt="Capital Market Activity" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Capital Market &amp; Investment</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="a.jpeg" alt="Aqiqah Business Activity" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Business Activities · Dewan Farm</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="d.jpeg" alt="Financial Literacy Activity" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Financial Literacy Activities</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="f.jpeg" alt="Business Development Activity" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Business Development · Dewan Farm</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="e.jpeg" alt="Activity 15" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Professional &amp; Academic Activities</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="g.jpeg" alt="Activity 15 Additional" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Campus Experience</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="i.jpeg" alt="Activity 14" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Student Activities</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="j.jpeg" alt="Activity 14 Additional" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Community Engagement</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="L.jpeg" alt="Activity 13" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Professional Development</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="M.jpeg" alt="Activity 12" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Academic Activities</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="O.jpeg" alt="Activity 11" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Learning &amp; Development</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="N.jpeg" alt="Activity 10" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Professional Experience</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="q.jpeg" alt="Activity 9" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Campus Activities</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="r.jpeg" alt="Activity 8" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Student Experience</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="s.jpeg" alt="Activity 7" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Community Activities</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="t.jpeg" alt="Activity 6" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Personal Development</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="h.jpeg" alt="Activity 5" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Academic Experience</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="p.jpeg" alt="Activity 4" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Campus Experience</p>
+            </div>
+
+            <div class="activity-item">
+                <img src="k.jpeg" alt="Activity 3" class="activity-image zoomable" loading="lazy">
+                <p class="activity-caption">Student Development</p>
+            </div>
+
+           
+
+        </div>
+        <!-- END ACTIVITY GALLERY -->
+
+    </div>
+</section>
+
+
+
+
+
+<!-- CONTACT PAGE -->
+<section class="page section" id="contact">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">10 / CONTACT</span>
+            <h2 class="section-title">Let's start<br>a <span class="accent">conversation.</span></h2>
+            <p class="section-description">I am open to professional connections, learning opportunities, collaboration, and conversations related to accounting, audit, business, and investment.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div>
+                <h3 style="font-family:'Playfair Display',serif;font-size:21px;margin-bottom:9px;">Get in touch ↗</h3>
+                <p class="contact-intro">Feel free to reach out for internship opportunities, professional networking, collaboration, or discussion.</p>
+                <div style="margin-top:18px;">
+                    <span class="eyebrow">LOCATION</span>
+                    <p style="font-size:11px;color:var(--muted);">Cikarang / Karawang, West Java, Indonesia</p>
+                </div>
+            </div>
+
+            <div class="contact-list">
+                <a class="contact-item" href="mailto:putradhanydewanto@gmail.com">
+                    <div class="contact-icon">✉</div>
+                    <div class="contact-detail"><strong>Email</strong><span>putradhanydewanto@gmail.com</span></div>
+                </a>
+                <a class="contact-item" href="https://wa.me/6287721803753" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-icon">☏</div>
+                    <div class="contact-detail"><strong>WhatsApp</strong><span>087721803753</span></div>
+                </a>
+                <a class="contact-item" href="https://www.linkedin.com/in/dhany-dewanto-putra-693839380/" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-icon">in</div>
+                    <div class="contact-detail"><strong>LinkedIn</strong><span>Dhany Dewanto Putra</span></div>
+                </a>
+                <a class="contact-item" href="https://www.instagram.com/masdewan29/" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-icon">◎</div>
+                    <div class="contact-detail"><strong>Instagram</strong><span>@masdewan29</span></div>
+                </a>
+                <a class="contact-item" href="https://www.tiktok.com/@dhanydewantoputra" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-icon">♪</div>
+                    <div class="contact-detail"><strong>TikTok</strong><span>@dhanydewantoputra</span></div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div>
+            <div class="footer-name">DHANY DEWANTO PUTRA</div>
+            <div class="footer-sub">Accounting | Auditing | Business | Investment</div>
+        </div>
+        <div class="footer-copy">© 2027 DHANY DEWANTO PUTRA. ALL RIGHTS RESERVED.</div>
+    </div>
+</footer>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+    <img src="" alt="Image preview" id="lightboxImage">
+</div>
+
+<script>
+/* =====================================
+   01. INTRO ANIMATION
+===================================== */
+const intro = document.getElementById("intro");
+const introName = document.getElementById("introName");
+const introText = "DHANY DEWANTO PUTRA";
+
+introText.split("").forEach((letter,index)=>{
+    const span=document.createElement("span");
+    span.textContent=letter===" "?"\u00A0":letter;
+    span.style.animationDelay=`${index*.035}s`;
+    introName.appendChild(span);
+});
+
+function closeIntro(){
+    intro.classList.add("hidden");
+}
+document.getElementById("skipIntro").addEventListener("click",closeIntro);
+
+window.addEventListener("load",()=>{
+    setTimeout(closeIntro,1700);
+});
+
+/* =====================================
+   02. MULTI-PAGE NAVIGATION
+   Only the selected page is visible.
+===================================== */
+const pages=document.querySelectorAll(".page");
+const pageLinks=document.querySelectorAll("[data-page]");
+const navItems=document.querySelectorAll(".nav-links a");
+const navLinks=document.getElementById("navLinks");
+const menuToggle=document.getElementById("menuToggle");
+
+function showPage(pageId,updateUrl=true){
+    const target=document.getElementById(pageId);
+
+    if(!target || !target.classList.contains("page")){
+        pageId="home";
+    }
+
+    pages.forEach(page=>{
+        page.classList.toggle("active",page.id===pageId);
+    });
+
+    navItems.forEach(link=>{
+        link.classList.toggle("active",link.dataset.page===pageId);
+    });
+
+    navLinks.classList.remove("open");
+    menuToggle.textContent="☰";
+
+    if(updateUrl){
+        history.pushState({page:pageId},"",`#${pageId}`);
+    }
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* Navbar and internal page links */
+pageLinks.forEach(link=>{
+    link.addEventListener("click",event=>{
+        const pageId=link.dataset.page;
+        if(!pageId)return;
+
+        event.preventDefault();
+        showPage(pageId);
+    });
+});
+
+/* Browser back and forward */
+window.addEventListener("popstate",()=>{
+    const pageId=location.hash.replace("#","")||"home";
+    showPage(pageId,false);
+});
+
+/* Load a page directly from URL hash */
+const initialPage=location.hash.replace("#","")||"home";
+showPage(initialPage,false);
+
+/* =====================================
+   03. MOBILE MENU
+===================================== */
+menuToggle.addEventListener("click",()=>{
+    const opened=navLinks.classList.toggle("open");
+    menuToggle.textContent=opened?"×":"☰";
+});
+
+/* =====================================
+   04. DARK MODE
+===================================== */
+const themeToggle=document.getElementById("themeToggle");
+
+function setThemeIcon(){
+    themeToggle.textContent=document.body.classList.contains("dark")?"☀":"◐";
+}
+
+try{
+    if(localStorage.getItem("portfolio-theme")==="dark"){
+        document.body.classList.add("dark");
+    }
+}catch(error){}
+
+setThemeIcon();
+
+themeToggle.addEventListener("click",()=>{
+    document.body.classList.toggle("dark");
+
+    const theme=document.body.classList.contains("dark")?"dark":"light";
+
+    try{
+        localStorage.setItem("portfolio-theme",theme);
+    }catch(error){}
+
+    setThemeIcon();
+});
+
+/* =====================================
+   05. CERTIFICATE FILTER & SEARCH
+   Certificate images remain in HTML.
+===================================== */
+const certificateSearch=document.getElementById("certificateSearch");
+const certificateCards=document.querySelectorAll(".certificate-card");
+const noResults=document.getElementById("noResults");
+const filterButtons=document.querySelectorAll(".filter-button");
+
+let currentFilter="all";
+
+function filterCertificates(){
+    const searchTerm=certificateSearch.value.trim().toLowerCase();
+    let visibleCount=0;
+
+    certificateCards.forEach(card=>{
+        const category=card.dataset.category;
+        const text=card.textContent.toLowerCase();
+
+        const categoryMatch=currentFilter==="all"||category===currentFilter;
+        const searchMatch=text.includes(searchTerm);
+        const visible=categoryMatch&&searchMatch;
+
+        card.style.display=visible?"":"none";
+
+        if(visible)visibleCount++;
+    });
+
+    noResults.style.display=visibleCount===0?"block":"none";
+}
+
+filterButtons.forEach(button=>{
+    button.addEventListener("click",()=>{
+        filterButtons.forEach(item=>item.classList.remove("active"));
+        button.classList.add("active");
+
+        currentFilter=button.dataset.filter;
+        filterCertificates();
+    });
+});
+
+certificateSearch.addEventListener("input",filterCertificates);
+
+/* =====================================
+   06. IMAGE LIGHTBOX
+===================================== */
+const lightbox=document.getElementById("lightbox");
+const lightboxImage=document.getElementById("lightboxImage");
+const lightboxClose=document.getElementById("lightboxClose");
+
+document.addEventListener("click",event=>{
+    const image=event.target.closest(".zoomable");
+
+    if(!image)return;
+
+    lightboxImage.src=image.currentSrc||image.src;
+    lightboxImage.alt=image.alt||"Image preview";
+    lightbox.classList.add("open");
+    document.body.style.overflow="hidden";
+});
+
+function closeLightbox(){
+    lightbox.classList.remove("open");
+    lightboxImage.src="";
+    document.body.style.overflow="";
+}
+
+lightboxClose.addEventListener("click",closeLightbox);
+
+lightbox.addEventListener("click",event=>{
+    if(event.target===lightbox){
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+        closeLightbox();
+        navLinks.classList.remove("open");
+        menuToggle.textContent="☰";
+    }
+});
+</script>
+
+</body>
+</html>
